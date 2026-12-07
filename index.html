@@ -137,7 +137,7 @@
     mostrar();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js");
+      navigator.serviceWorker.register("/Mis-gastos/sw.js", { scope: "/Mis-gastos/" });
     }
   </script>
 </body>
