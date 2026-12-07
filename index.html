@@ -186,10 +186,15 @@ input::placeholder {
       totalEl.textContent = "Total: Q" + total.toFixed(2);
 
       let html = "";
-      for (const cat in porCategoria) {
-        html += "<p>" + cat + ": Q" + porCategoria[cat].toFixed(2) + "</p>";
-      }
-      resumen.innerHTML = html;
+for (const cat in porCategoria) {
+  const est = estilos[cat] || estilos.Otros;
+  const pct = total > 0 ? (porCategoria[cat] / total) * 100 : 0;
+  html += '<div class="fila"><div class="fila-top"><span>' +
+    est.icono + " " + cat + "</span><span>Q" +
+    porCategoria[cat].toFixed(2) + '</span></div><div class="barra"><div style="width:' +
+    pct.toFixed(0) + "%;background:" + est.color + '"></div></div></div>';
+}
+resumen.innerHTML = html;
     }
 
     boton.addEventListener("click", function () {
