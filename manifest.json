@@ -1,7 +1,7 @@
 {
   "name": "Mis gastos",
   "short_name": "Gastos",
-  "start_url": "./Index.html",
+  "start_url": "./index.html".
   "display": "standalone",
   "background_color": "#f2f5f7",
   "theme_color": "#2b2a6b",
