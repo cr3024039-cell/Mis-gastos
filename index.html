@@ -172,7 +172,8 @@ mesEl.addEventListener("change", mostrar);
     info.className = "info";
     info.innerHTML = "<strong></strong><small></small>";
     info.querySelector("strong").textContent = g.nota || cat;
-    info.querySelector("small").textContent = cat;
+    info.querySelector("small").textContent =
+  cat + " · " + g.fecha.slice(8, 10) + "/" + g.fecha.slice(5, 7);
 
     const montoEl = document.createElement("span");
     montoEl.className = "monto";
