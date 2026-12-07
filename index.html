@@ -217,6 +217,20 @@ presEl.addEventListener("input", function () {
       });
 
       totalEl.textContent = "Total: Q" + total.toFixed(2);
+      const pres = parseFloat(presEl.value);
+if (pres > 0) {
+  const pct = (total / pres) * 100;
+  barraPres.style.width = Math.min(pct, 100) + "%";
+  barraPres.style.background =
+    pct >= 100 ? "#e74c3c" : pct >= 80 ? "#f1c40f" : "#1f9d7a";
+  const resto = pres - total;
+  textoPres.textContent = resto >= 0
+    ? "Te quedan Q" + resto.toFixed(2) + " (" + pct.toFixed(0) + "% usado)"
+    : "Te pasaste Q" + Math.abs(resto).toFixed(2) + " del presupuesto";
+} else {
+  barraPres.style.width = "0%";
+  textoPres.textContent = "Escribe un presupuesto para ver tu avance";
+}
 
       let html = "";
 for (const cat in porCategoria) {
