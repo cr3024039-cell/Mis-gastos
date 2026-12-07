@@ -108,7 +108,14 @@ input::placeholder {
     const resumen = document.getElementById("resumen");
 
     let gastos = JSON.parse(localStorage.getItem("gastos")) || [];
-
+    const estilos = {
+  Comida: { icono: "🍔", color: "#e67e22" },
+  Transporte: { icono: "🚌", color: "#3498db" },
+  Casa: { icono: "🏠", color: "#9b59b6" },
+  Salud: { icono: "💊", color: "#e74c3c" },
+  Ocio: { icono: "🎮", color: "#1abc9c" },
+  Otros: { icono: "📦", color: "#7f8c8d" }
+};
     function mostrar() {
       lista.innerHTML = "";
       let total = 0;
