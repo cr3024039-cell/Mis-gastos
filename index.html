@@ -149,6 +149,15 @@ localStorage.setItem("gastos", JSON.stringify(gastos));
 const mesEl = document.getElementById("mes");
 mesEl.value = hoy().slice(0, 7);
 mesEl.addEventListener("change", mostrar);
+    const presEl = document.getElementById("presupuesto");
+const barraPres = document.getElementById("barra-pres");
+const textoPres = document.getElementById("texto-pres");
+
+presEl.value = localStorage.getItem("presupuesto") || "";
+presEl.addEventListener("input", function () {
+  localStorage.setItem("presupuesto", presEl.value);
+  mostrar();
+});
     const estilos = {
   Comida: { icono: "🍔", color: "#e67e22" },
   Transporte: { icono: "🚌", color: "#3498db" },
