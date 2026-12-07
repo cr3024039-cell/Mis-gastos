@@ -157,6 +157,7 @@ mesEl.addEventListener("change", mostrar);
       const porCategoria = {};
 
       gastos.forEach(function (g, i) {
+        if (mesEl.value && g.fecha.slice(0, 7) !== mesEl.value) return;
             const cat = g.categoria || "Otros";
     const item = document.createElement("li");
 
