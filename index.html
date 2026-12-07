@@ -1,0 +1,143 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis gastos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f2f5f7;
+      color: #1b1b3a;
+      font-family: system-ui, sans-serif;
+    }
+    h1 {
+      background: #2b2a6b;
+      color: white;
+      padding: 20px;
+      border-radius: 16px;
+    }
+    input, select, button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background: #1f9d7a;
+      color: white;
+      border: 0;
+      font-weight: bold;
+    }
+    li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+li button {
+  width: auto;
+  margin-top: 0;
+  background: #c0392b;
+  padding: 8px 14px;
+}
+  </style>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2b2a6b">
+</head>
+<body>
+  <h1>Mis gastos</h1>
+  <input id="monto" type="number" placeholder="Monto en Q">
+  <input id="nota" type="text" placeholder="¿En qué gastaste?">
+  <select id="categoria">
+  <option>Comida</option>
+  <option>Transporte</option>
+  <option>Casa</option>
+  <option>Salud</option>
+  <option>Ocio</option>
+  <option>Otros</option>
+  </select>
+  <button id="guardar" type="button">Guardar gasto</button>
+  <h2 id="total">Total: Q0.00</h2>
+  <div id="resumen"></div>
+  <ul id="lista"></ul>
+ <script>
+  const boton = document.getElementById("guardar");
+  const lista = document.getElementById("lista");
+  const totalEl = document.getElementById("total");
+   const resumen = document.getElementById("resumen");
+
+  let gastos = JSON.parse(localStorage.getItem("gastos")) || [];
+
+  function mostrar() {
+  lista.innerHTML = "";
+  let total = 0;
+  const porCategoria = {};
+
+  gastos.forEach(function (g, i) {
+    const cat = g.categoria || "Otros";
+    const item = document.createElement("li");
+
+    const texto = document.createElement("span");
+    texto.textContent = g.nota + " (" + cat + "): Q" + g.monto;
+
+    const borrar = document.createElement("button");
+    borrar.textContent = "Borrar";
+    borrar.type = "button";
+    borrar.addEventListener("click", function () {
+      gastos.splice(i, 1);
+      localStorage.setItem("gastos", JSON.stringify(gastos));
+      mostrar();
+    });
+
+    item.appendChild(texto);
+    item.appendChild(borrar);
+    lista.appendChild(item);
+
+    total += g.monto;
+    porCategoria[cat] = (porCategoria[cat] || 0) + g.monto;
+  });
+
+  totalEl.textContent = "Total: Q" + total.toFixed(2);
+
+  let html = "";
+  for (const cat in porCategoria) {
+    html += "<p>" + cat + ": Q" + porCategoria[cat].toFixed(2) + "</p>";
+  }
+  resumen.innerHTML = html;
+  }
+
+  boton.addEventListener("click", function () {
+    const monto = parseFloat(document.getElementById("monto").value);
+    const nota = document.getElementById("nota").value;
+
+    if (!(monto > 0)) {
+      alert("Escribe un monto mayor que cero");
+      return;
+    }
+
+    gastos.push({
+  nota: nota,
+  monto: monto,
+  categoria: document.getElementById("categoria").value
+});
+    localStorage.setItem("gastos", JSON.stringify(gastos));
+    mostrar();
+
+    document.getElementById("monto").value = "";
+    document.getElementById("nota").value = "";
+  })
+   
+
+mostrar();
+   if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+   }
+ </script>
+</body>
+</html>
