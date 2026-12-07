@@ -225,12 +225,14 @@ resumen.innerHTML = html;
       }
 
       gastos.push({
-        nota: nota,
-        monto: monto,
-        categoria: document.getElementById("categoria").value
-      });
-      localStorage.setItem("gastos", JSON.stringify(gastos));
-      mostrar();
+  nota: nota,
+  monto: monto,
+  categoria: document.getElementById("categoria").value,
+  fecha: hoy()
+});
+localStorage.setItem("gastos", JSON.stringify(gastos));
+mesEl.value = hoy().slice(0, 7);
+mostrar();
 
       document.getElementById("monto").value = "";
       document.getElementById("nota").value = "";
