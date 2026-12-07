@@ -1,5 +1,5 @@
 const CACHE = "gastos-v1";
-const FILES = ["./", "./Index.html", "./manifest.json", "./icon.svg"];
+const FILES = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
