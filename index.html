@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mis gastos</title>
   <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2b2a6b">
+  <meta name="theme-color" content="#2b2a6b">
   <style>
     body {
       margin: 0;
@@ -37,109 +37,108 @@
       font-weight: bold;
     }
     li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-}
-li button {
-  width: auto;
-  margin-top: 0;
-  background: #c0392b;
-  padding: 8px 14px;
-}
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+    }
+    li button {
+      width: auto;
+      margin-top: 0;
+      background: #c0392b;
+      padding: 8px 14px;
+    }
   </style>
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2b2a6b">
 </head>
 <body>
   <h1>Mis gastos</h1>
   <input id="monto" type="number" placeholder="Monto en Q">
   <input id="nota" type="text" placeholder="¿En qué gastaste?">
   <select id="categoria">
-  <option>Comida</option>
-  <option>Transporte</option>
-  <option>Casa</option>
-  <option>Salud</option>
-  <option>Ocio</option>
-  <option>Otros</option>
+    <option>Comida</option>
+    <option>Transporte</option>
+    <option>Casa</option>
+    <option>Salud</option>
+    <option>Ocio</option>
+    <option>Otros</option>
   </select>
   <button id="guardar" type="button">Guardar gasto</button>
   <h2 id="total">Total: Q0.00</h2>
   <div id="resumen"></div>
   <ul id="lista"></ul>
- <script>
-  const boton = document.getElementById("guardar");
-  const lista = document.getElementById("lista");
-  const totalEl = document.getElementById("total");
-   const resumen = document.getElementById("resumen");
 
-  let gastos = JSON.parse(localStorage.getItem("gastos")) || [];
+  <script>
+    const boton = document.getElementById("guardar");
+    const lista = document.getElementById("lista");
+    const totalEl = document.getElementById("total");
+    const resumen = document.getElementById("resumen");
 
-  function mostrar() {
-  lista.innerHTML = "";
-  let total = 0;
-  const porCategoria = {};
+    let gastos = JSON.parse(localStorage.getItem("gastos")) || [];
 
-  gastos.forEach(function (g, i) {
-    const cat = g.categoria || "Otros";
-    const item = document.createElement("li");
+    function mostrar() {
+      lista.innerHTML = "";
+      let total = 0;
+      const porCategoria = {};
 
-    const texto = document.createElement("span");
-    texto.textContent = g.nota + " (" + cat + "): Q" + g.monto;
+      gastos.forEach(function (g, i) {
+        const cat = g.categoria || "Otros";
+        const item = document.createElement("li");
 
-    const borrar = document.createElement("button");
-    borrar.textContent = "Borrar";
-    borrar.type = "button";
-    borrar.addEventListener("click", function () {
-      gastos.splice(i, 1);
-      localStorage.setItem("gastos", JSON.stringify(gastos));
-      mostrar();
-    });
+        const texto = document.createElement("span");
+        texto.textContent = g.nota + " (" + cat + "): Q" + g.monto;
 
-    item.appendChild(texto);
-    item.appendChild(borrar);
-    lista.appendChild(item);
+        const borrar = document.createElement("button");
+        borrar.textContent = "Borrar";
+        borrar.type = "button";
+        borrar.addEventListener("click", function () {
+          gastos.splice(i, 1);
+          localStorage.setItem("gastos", JSON.stringify(gastos));
+          mostrar();
+        });
 
-    total += g.monto;
-    porCategoria[cat] = (porCategoria[cat] || 0) + g.monto;
-  });
+        item.appendChild(texto);
+        item.appendChild(borrar);
+        lista.appendChild(item);
 
-  totalEl.textContent = "Total: Q" + total.toFixed(2);
+        total += g.monto;
+        porCategoria[cat] = (porCategoria[cat] || 0) + g.monto;
+      });
 
-  let html = "";
-  for (const cat in porCategoria) {
-    html += "<p>" + cat + ": Q" + porCategoria[cat].toFixed(2) + "</p>";
-  }
-  resumen.innerHTML = html;
-  }
+      totalEl.textContent = "Total: Q" + total.toFixed(2);
 
-  boton.addEventListener("click", function () {
-    const monto = parseFloat(document.getElementById("monto").value);
-    const nota = document.getElementById("nota").value;
-
-    if (!(monto > 0)) {
-      alert("Escribe un monto mayor que cero");
-      return;
+      let html = "";
+      for (const cat in porCategoria) {
+        html += "<p>" + cat + ": Q" + porCategoria[cat].toFixed(2) + "</p>";
+      }
+      resumen.innerHTML = html;
     }
 
-    gastos.push({
-  nota: nota,
-  monto: monto,
-  categoria: document.getElementById("categoria").value
-});
-    localStorage.setItem("gastos", JSON.stringify(gastos));
+    boton.addEventListener("click", function () {
+      const monto = parseFloat(document.getElementById("monto").value);
+      const nota = document.getElementById("nota").value;
+
+      if (!(monto > 0)) {
+        alert("Escribe un monto mayor que cero");
+        return;
+      }
+
+      gastos.push({
+        nota: nota,
+        monto: monto,
+        categoria: document.getElementById("categoria").value
+      });
+      localStorage.setItem("gastos", JSON.stringify(gastos));
+      mostrar();
+
+      document.getElementById("monto").value = "";
+      document.getElementById("nota").value = "";
+    });
+
     mostrar();
 
-    document.getElementById("monto").value = "";
-    document.getElementById("nota").value = "";
-  })
-   
-
-mostrar();
-   if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
-   }
- </script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
 </body>
 </html>
