@@ -122,27 +122,43 @@ input::placeholder {
       const porCategoria = {};
 
       gastos.forEach(function (g, i) {
-        const cat = g.categoria || "Otros";
-        const item = document.createElement("li");
+            const cat = g.categoria || "Otros";
+    const item = document.createElement("li");
 
-        const texto = document.createElement("span");
-        texto.textContent = g.nota + " (" + cat + "): Q" + g.monto;
+    const est = estilos[cat] || estilos.Otros;
 
-        const borrar = document.createElement("button");
-        borrar.textContent = "Borrar";
-        borrar.type = "button";
-        borrar.addEventListener("click", function () {
-          gastos.splice(i, 1);
-          localStorage.setItem("gastos", JSON.stringify(gastos));
-          mostrar();
-        });
+    const icono = document.createElement("div");
+    icono.className = "icono";
+    icono.textContent = est.icono;
+    icono.style.background = est.color + "33";
 
-        item.appendChild(texto);
-        item.appendChild(borrar);
-        lista.appendChild(item);
+    const info = document.createElement("div");
+    info.className = "info";
+    info.innerHTML = "<strong></strong><small></small>";
+    info.querySelector("strong").textContent = g.nota || cat;
+    info.querySelector("small").textContent = cat;
 
-        total += g.monto;
-        porCategoria[cat] = (porCategoria[cat] || 0) + g.monto;
+    const montoEl = document.createElement("span");
+    montoEl.className = "monto";
+    montoEl.textContent = "Q" + g.monto.toFixed(2);
+
+    const borrar = document.createElement("button");
+    borrar.textContent = "🗑";
+    borrar.type = "button";
+    borrar.addEventListener("click", function () {
+      gastos.splice(i, 1);
+      localStorage.setItem("gastos", JSON.stringify(gastos));
+      mostrar();
+    });
+
+    item.appendChild(icono);
+    item.appendChild(info);
+    item.appendChild(montoEl);
+    item.appendChild(borrar);
+    lista.appendChild(item);
+
+    total += g.monto;
+    porCategoria[cat] = (porCategoria[cat] || 0) + g.monto;
       });
 
       totalEl.textContent = "Total: Q" + total.toFixed(2);
